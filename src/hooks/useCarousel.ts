@@ -1,37 +1,81 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect, useMemo } from "react";
+import type { ImageItem } from "../helpers/types";
 
-export const useCarousel = () => {
-  const [list, setList] = useState([]);
-  const [saved, setSaved] = useState(new Set());
+export const useCarousel = (list: ImageItem[] | null) => {
+  const [displayList, setDisplayList] = useState<ImageItem[]>([]);
 
-  function handleToggleSave(id: string) {
-    setSaved((prevState) => {
-      const newState = new Set(prevState);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [offset, setOffset] = useState(0);
 
-      if (prevState.has(id)) {
-        newState.delete(id);
-      } else {
-        newState.add(id);
-      }
+  const [itemWidth, setItemWidth] = useState(300);
 
-      return newState;
-    });
-  }
+  const CENTER_INDEX = 5;
 
   useEffect(() => {
-    async function fetchList() {
-      try {
-        const res = await fetch("https://picsum.photos/v2/list?limit=10");
-        const data = await res.json();
-
-        setList(data);
-      } catch (err) {
-        console.log(err);
+    function handleResize() {
+      const width = window.innerWidth;
+      if (width <= 768) {
+        setItemWidth(width);
+      } else if (width > 1920) {
+        setItemWidth(500);
+      } else {
+        setItemWidth(300);
       }
     }
 
-    fetchList();
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  return { list, saved, handleToggleSave };
+  useEffect(() => {
+    function initDisplayList() {
+      if (list && list.length > 0) {
+        const workList =
+          list.length < 10 ? [...list, ...list, ...list] : [...list];
+        setDisplayList(workList);
+      }
+    }
+
+    initDisplayList();
+  }, [list]);
+
+  const handleNext = () => {
+    if (isTransitioning) return;
+    setIsTransitioning(true);
+    setOffset(-itemWidth);
+  };
+
+  const handlePrev = () => {
+    if (isTransitioning) return;
+    setIsTransitioning(true);
+    setOffset(itemWidth);
+  };
+
+  const handleTransitionEnd = () => {
+    setIsTransitioning(false);
+
+    if (offset < 0) {
+      setDisplayList(([first, ...rest]) => [...rest, first]);
+    } else if (offset > 0) {
+      setDisplayList((prev) => [prev[prev.length - 1], ...prev.slice(0, -1)]);
+    }
+    setOffset(0);
+  };
+
+  const translateX = useMemo(() => {
+    const baseShift = itemWidth / 2 + CENTER_INDEX * itemWidth;
+    return `calc(50% - ${baseShift}px + ${offset}px)`;
+  }, [itemWidth, offset]);
+
+  return {
+    displayList,
+    isTransitioning,
+    handleNext,
+    handlePrev,
+    handleTransitionEnd,
+    translateX,
+    itemWidth,
+    CENTER_INDEX,
+  };
 };

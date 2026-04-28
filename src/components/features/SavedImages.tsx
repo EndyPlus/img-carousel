@@ -1,19 +1,21 @@
 import styles from "./SavedImages.module.css";
-
 import { SavedImageItem } from "../ui/SavedImageItem";
+import type { ImageItem } from "../../helpers/types";
 
-export const SavedImages = ({ list, saved }) => {
+export const SavedImages = ({ list, saved, onUnsave }) => {
+  const savedList =
+    list && list.filter((item: ImageItem) => saved.has(item.id));
+
+  if (savedList && savedList.length === 0) return null;
+
   return (
     <div className={styles.container}>
-      <h2>Saved Images</h2>
+      <h3>Saved Collection</h3>
       <ul>
-        {saved.size > 0 &&
-          list &&
-          list.map((itemData) => {
-            if (!saved.has(itemData.id)) return;
-
-            return <SavedImageItem key={itemData.id} data={itemData} />;
-          })}
+        {savedList &&
+          savedList.map((item: ImageItem) => (
+            <SavedImageItem key={item.id} data={item} onUnsave={onUnsave} />
+          ))}
       </ul>
     </div>
   );
