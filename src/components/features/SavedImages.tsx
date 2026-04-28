@@ -1,8 +1,8 @@
 import styles from "./SavedImages.module.css";
 import { SavedImageItem } from "../ui/SavedImageItem";
-import type { ImageItem } from "../../helpers/types";
+import type { ImageItem, SavedImagesProps } from "../../helpers/types";
 
-export const SavedImages = ({ list, saved, onUnsave }) => {
+export const SavedImages = ({ list, saved, onUnsave }: SavedImagesProps) => {
   const savedList =
     list && list.filter((item: ImageItem) => saved.has(item.id));
 

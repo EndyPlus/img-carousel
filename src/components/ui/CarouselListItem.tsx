@@ -1,3 +1,4 @@
+import type { CarouselListItemProps } from "../../helpers/types";
 import styles from "./CarouselListItem.module.css";
 
 export const CarouselListItem = ({
@@ -6,7 +7,7 @@ export const CarouselListItem = ({
   onSave,
   isActive,
   itemWidth,
-}) => {
+}: CarouselListItemProps) => {
   const { download_url, author, id } = data;
   const isSelected = saved.has(id);
 
@@ -24,6 +25,7 @@ export const CarouselListItem = ({
     >
       <div className={styles.imageWrapper}>
         <img src={download_url} alt={author} className={styles.image} />
+        {isSelected && <span className={styles.checkBadge}>✓</span>}
       </div>
     </li>
   );

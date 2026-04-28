@@ -1,6 +1,11 @@
+import type { NavButtonProps } from "../../helpers/types";
 import styles from "./NavButton.module.css";
 
-export const NavButton = ({ onClick, children, className = "" }) => {
+export const NavButton = ({
+  onClick,
+  children,
+  className = "",
+}: NavButtonProps) => {
   const isRight = children === ">";
   const label = isRight ? "Next slide" : "Previous slide";
 

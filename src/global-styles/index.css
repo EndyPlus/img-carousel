@@ -3,6 +3,7 @@
   --accent-orange-active: #ff4500;
   --bg-color: #ffffff;
   --text-color: #1f2937;
+  --error-color: #ef4444;
   --transition-speed: 0.3s;
   --bounce-speed: 0.35s;
 }
@@ -12,15 +13,4 @@ body,
 #root {
   min-height: 100dvh;
   font-family: "Roboto", sans-serif;
-}
-
-body {
-  margin: 0;
-  color: var(--text-color);
-  background: radial-gradient(
-      1200px 600px at 50% -150px,
-      rgba(255, 140, 0, 0.18),
-      transparent 60%
-    ),
-    #ffffff;
 }

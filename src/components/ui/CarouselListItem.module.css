@@ -1,11 +1,8 @@
 .item {
-  list-style: none;
   display: flex;
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
-  transition:
-    transform var(--transition-speed) ease;
 }
 
 .item.active {
@@ -13,14 +10,12 @@
 }
 
 .imageWrapper {
-  /* Visual "gap" between items without changing li width (keeps carousel math intact) */
   width: calc(100% - 20px);
   margin-inline: 10px;
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  border: 4px solid rgba(0, 0, 0, 0.05); /* Дефолтний ледь помітний бордер */
-  transition: all var(--transition-speed) ease;
+  border: 4px solid rgba(0, 0, 0, 0.05);
   background-color: #f0f0f0;
 }
 
@@ -31,23 +26,14 @@
   display: block;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .item,
-  .imageWrapper {
-    transition: none;
-  }
-}
-
-/* Активний елемент — підсвічуємо бордер оранжевим */
 .item.active .imageWrapper {
-  border-color: var(--accent-orange);
-  box-shadow: 0 0 20px rgba(255, 140, 0, 0.2);
+  border-color: var(--accent-orange-active);
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.25);
 }
 
-/* Вибраний елемент — жирний оранжевий бордер + тінь */
 .item.selected .imageWrapper {
   border-color: var(--accent-orange);
-  box-shadow: 0 10px 30px rgba(255, 140, 0, 0.4);
+  box-shadow: 0 6px 20px rgba(255, 140, 0, 0.35);
 }
 
 .checkBadge {
@@ -56,12 +42,31 @@
   right: 10px;
   background-color: var(--accent-orange);
   color: white;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 768px) {
+  .item.active {
+    transform: scale(1);
+  }
+
+  .imageWrapper {
+    width: calc(100% - 32px);
+    margin-inline: 16px;
+    border-radius: 12px;
+  }
+
+  .image {
+    aspect-ratio: 4/3;
+    max-height: 70vh;
+  }
 }

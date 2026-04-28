@@ -1,19 +1,17 @@
+import type { SavedImageItemProps } from "../../helpers/types";
 import styles from "./SavedImageItem.module.css";
 
-export const SavedImageItem = ({ data, onUnsave }) => {
+export const SavedImageItem = ({ data, onUnsave }: SavedImageItemProps) => {
   const { download_url, url, id } = data;
 
   return (
     <li className={styles.item}>
-      {/* 1. Маленька картинка */}
       <img src={download_url} alt="preview" className={styles.thumbnail} />
 
-      {/* 2. Текстовий URL */}
       <a href={url} target="_blank" rel="noreferrer" className={styles.urlLink}>
         {url}
       </a>
 
-      {/* 3. Кнопка SVG для відкриття/скачування */}
       <a
         href={download_url}
         target="_blank"
@@ -37,7 +35,6 @@ export const SavedImageItem = ({ data, onUnsave }) => {
         </svg>
       </a>
 
-      {/* 4. Кнопка SVG для видалення */}
       <button
         onClick={() => onUnsave(id)}
         className={`${styles.actionBtn} ${styles.deleteBtn}`}

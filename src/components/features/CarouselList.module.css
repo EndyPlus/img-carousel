@@ -6,17 +6,15 @@
   justify-content: center;
   padding: 2rem 0;
   gap: clamp(0.75rem, 2vw, 1.25rem);
-  /* Прибираємо overflow: hidden тут, щоб кнопки не різало, якщо вони вилазять */
 }
 
 .viewport {
   flex: 1;
   min-width: 0;
-  position: relative; /* Додай це */
+  position: relative;
   overflow: hidden;
   display: flex;
   justify-content: flex-start;
-  padding-inline: 0;
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(0, 0, 0, 0.06);
@@ -39,20 +37,15 @@
 
 .track {
   display: flex;
-  list-style: none;
-  margin: 0;
-  padding: 0;
   will-change: transform;
-  /* Додай це, щоб елементи не схлопувалися */
   flex-wrap: nowrap;
-  gap: 0;
+  min-width: 0;
   position: relative;
   z-index: 1;
 }
 
-/* ОБОВ'ЯЗКОВО додай це для елементів списку (li) */
 .track li {
-  flex-shrink: 0; /* Щоб вони не ставали меншими і не ламали розрахунок */
+  flex-shrink: 0;
 }
 
 .navBtnPrev,
@@ -62,13 +55,33 @@
   flex: 0 0 auto;
 }
 
-.navBtnPrev {
-}
-.navBtnNext {
-}
-
 @media (max-width: 768px) {
+  .container {
+    padding: 1rem 0 5rem;
+  }
+
   .viewport {
-    padding-inline: 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .viewport::before {
+    display: none;
+  }
+
+  .navBtnPrev,
+  .navBtnNext {
+    position: absolute;
+    bottom: 0;
+  }
+
+  .navBtnPrev {
+    left: calc(50% - 4.5rem);
+  }
+
+  .navBtnNext {
+    right: calc(50% - 4.5rem);
   }
 }

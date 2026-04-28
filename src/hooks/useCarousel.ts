@@ -8,6 +8,7 @@ export const useCarousel = (list: ImageItem[] | null) => {
   const [offset, setOffset] = useState(0);
 
   const [itemWidth, setItemWidth] = useState(300);
+  const [isMobile, setIsMobile] = useState(false);
 
   const CENTER_INDEX = 5;
 
@@ -16,10 +17,13 @@ export const useCarousel = (list: ImageItem[] | null) => {
       const width = window.innerWidth;
       if (width <= 768) {
         setItemWidth(width);
+        setIsMobile(true);
       } else if (width > 1920) {
         setItemWidth(500);
+        setIsMobile(false);
       } else {
         setItemWidth(300);
+        setIsMobile(false);
       }
     }
 
@@ -64,9 +68,13 @@ export const useCarousel = (list: ImageItem[] | null) => {
   };
 
   const translateX = useMemo(() => {
+    if (isMobile) {
+      const shift = CENTER_INDEX * itemWidth;
+      return `${-shift + offset}px`;
+    }
     const baseShift = itemWidth / 2 + CENTER_INDEX * itemWidth;
     return `calc(50% - ${baseShift}px + ${offset}px)`;
-  }, [itemWidth, offset]);
+  }, [itemWidth, offset, isMobile]);
 
   return {
     displayList,

@@ -2,8 +2,9 @@ import styles from "./CarouselList.module.css";
 import { CarouselListItem } from "../ui/CarouselListItem";
 import { NavButton } from "../ui/NavButton";
 import { useCarousel } from "../../hooks/useCarousel";
+import type { CarouselListProps } from "../../helpers/types";
 
-export const CarouselList = ({ list, saved, onSave }) => {
+export const CarouselList = ({ list, saved, onSave }: CarouselListProps) => {
   const {
     displayList,
     isTransitioning,
