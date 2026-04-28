@@ -1,0 +1,18 @@
+.container {
+  display: flex;
+  padding: 2rem;
+}
+
+.container ul {
+  display: flex;
+
+  width: 100%;
+
+  overflow: hidden;
+  margin: 0 2rem;
+
+  gap: 2rem;
+}
+
+.container button {
+}
